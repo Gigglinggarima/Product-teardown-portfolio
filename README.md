@@ -16,23 +16,23 @@ A collection of four clickable product teardown prototypes exploring everyday us
 
 1. Read the [Product Teardown Catalogue](PRODUCT_TEARDOWN_CATALOGUE.md) for the combined index, problem statements, proposed directions and success metrics.
 2. Open a clickable prototype:
- 01-ride-hailing.html
- 02-quick-commerce.html
- 03-instagram.html
- 04-whatsapp.html
+   - [01 — Ride-hailing](./01-ride-hailing.html)
+   - [02 — Quick Commerce](./02-quick-commerce.html)
+   - [03 — Instagram](./03-instagram.html)
+   - [04 — WhatsApp](./04-whatsapp.html)
 
 ## Repository structure
 
 ```text
-product-teardown-portfolio/
+Product-teardown-portfolio/
 ├── README.md
-├── docs/
-│   └── PRODUCT_TEARDOWN_CATALOGUE.md
-└── prototypes/
-    ├── 01-ride-hailing.html
-    ├── 02-quick-commerce.html
-    ├── 03-instagram.html
-    └── 04-whatsapp.html
+├── PRODUCT_TEARDOWN_CATALOGUE.md
+├── 01-ride-hailing.html
+├── 02-quick-commerce.html
+├── 03-instagram.html
+├── 04-whatsapp.html
+├── portfolio-manifest.json
+└── .gitignore
 ```
 
 ## Product-thinking framework
