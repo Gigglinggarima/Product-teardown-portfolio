@@ -14,12 +14,12 @@ A collection of four clickable product teardown prototypes exploring everyday us
 
 ## Start here
 
-1. Read the [Product Teardown Catalogue](docs/PRODUCT_TEARDOWN_CATALOGUE.md) for the combined index, problem statements, proposed directions and success metrics.
+1. Read the [Product Teardown Catalogue](PRODUCT_TEARDOWN_CATALOGUE.md) for the combined index, problem statements, proposed directions and success metrics.
 2. Open a clickable prototype:
-   - [01 — Ride-hailing](prototypes/01-ride-hailing.html)
-   - [02 — Quick Commerce](prototypes/02-quick-commerce.html)
-   - [03 — Instagram](prototypes/03-instagram.html)
-   - [04 — WhatsApp](prototypes/04-whatsapp.html)
+ 01-ride-hailing.html
+ 02-quick-commerce.html
+ 03-instagram.html
+ 04-whatsapp.html
 
 ## Repository structure
 
