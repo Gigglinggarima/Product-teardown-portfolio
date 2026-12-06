@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Field Journal 03 — Instagram</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap');
+:root{--ink:#171717;--paper:#fffaf8;--sun:#ff4fa3;--orange:#ff744d;--tomato:#c51d73;--cream:#ffe8f1;--muted:#68645c;--line:#f1d2df;--green:#ffb0c9}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif}button{font:inherit;cursor:pointer}
+.top{max-width:1400px;margin:auto;padding:15px 26px;display:flex;justify-content:space-between;align-items:center;font:10px 'DM Mono';letter-spacing:.13em;text-transform:uppercase;color:#625d53}
+.top b{color:#171717}.wrap{max-width:1320px;margin:auto;padding:12px 28px 42px}
+.cover{background:var(--sun);color:var(--ink);min-height:390px;display:grid;grid-template-columns:1.08fr .92fr;position:relative;overflow:hidden;box-shadow:12px 13px 0 #171717;margin:10px auto 25px}
+.coverleft{padding:40px 52px;display:flex;flex-direction:column;justify-content:space-between;position:relative;z-index:2}
+.kicker,.mono{font:10px 'DM Mono';letter-spacing:.15em;text-transform:uppercase}
+.cover h1{font:700 clamp(48px,6vw,78px)/.91 Fraunces;margin:26px 0 15px;letter-spacing:-.045em;max-width:650px}
+.cover h1 em{font-style:normal;color:var(--tomato)}
+.cover p{max-width:490px;font-size:14px;line-height:1.55;color:#3d3524}
+.coverfoot{font:10px 'DM Mono';letter-spacing:.13em;line-height:1.9}
+.coverart{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;min-height:340px}
+.coverart svg{width:min(94%,470px);height:auto;filter:drop-shadow(10px 12px 0 #171717)}
+.sticker{position:absolute;right:7%;bottom:8%;background:var(--orange);color:#fff;padding:12px 16px;transform:rotate(-7deg);font:600 16px Fraunces;box-shadow:4px 5px 0 #171717}
+.sectionbar{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:30px 0 14px}
+.sectionbar h2{font:700 30px Fraunces;margin:0}.sectionbar p{max-width:560px;color:#655f54;font-size:12px;line-height:1.5;margin:0}
+.chaptergrid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:20px}
+.jump{border:2px solid #171717;text-align:left;padding:13px;min-height:120px;border-radius:4px;background:#fffdf7;color:var(--ink);box-shadow:0 4px 0 #171717;transition:.16s}
+.jump:hover{transform:translateY(-3px);box-shadow:0 7px 0 #171717}.jump.active{background:var(--sun)}
+.jump .num{font:10px 'DM Mono';color:#655f54}.jump strong{display:block;font:600 16px/1.08 Fraunces;margin:10px 0 9px}
+.priority{display:inline-block;padding:5px 8px;border-radius:3px;font:9px 'DM Mono';text-transform:uppercase;letter-spacing:.06em;border:1px solid #171717}
+.p-very-high{background:#ffb39c;color:#4b1c0d}.p-high{background:#ffdf7c;color:#4d3700}.p-medium{background:#e8e0c8;color:#514a3d}.p-low{background:#eee;color:#555}
+.spread{display:grid;grid-template-columns:1fr 1fr;max-width:1220px;margin:0 auto;background:var(--paper);border:2px solid #171717;box-shadow:0 12px 0 #171717;position:relative}
+.page{padding:28px 34px 54px;min-height:650px;position:relative}.left{border-right:2px dashed #d8cdb7}
+.pagehead{display:flex;justify-content:space-between;border-bottom:2px solid #171717;padding-bottom:10px;margin-bottom:18px;color:#716b60;font:9px 'DM Mono';letter-spacing:.13em;text-transform:uppercase}
+.pagehead b{color:var(--tomato)}.numtag{font:10px 'DM Mono';color:#777064;letter-spacing:.12em;text-transform:uppercase;margin:0 0 9px}
+h3{font:700 clamp(29px,3.2vw,41px)/1.0 Fraunces;letter-spacing:-.035em;margin:0 0 9px}
+.tagline{font-size:13px;color:#696257;margin:0 0 13px}
+.priorityline{display:flex;align-items:center;gap:10px;margin:12px 0 17px}.reason{font-size:10px;color:#686157;line-height:1.4}
+.sectionlabel{font:9px 'DM Mono';letter-spacing:.13em;text-transform:uppercase;color:#8b7c60;margin:16px 0 7px}
+.observationbox{background:var(--cream);border:1px solid #e8d9ad;padding:12px 14px;border-radius:5px}
+.observationbox p{font-size:12px;line-height:1.5;margin:0}
+.problemcard{background:#fff0e7;border-left:5px solid var(--orange);padding:12px 14px;margin:12px 0}
+.problemcard p{font-size:12px;line-height:1.5;margin:5px 0 0;color:#3f352e}
+.usercard{display:flex;gap:10px;align-items:center;background:#eff6d9;padding:10px 12px;margin-top:12px;border-radius:5px}
+.usericon{width:34px;height:34px;flex:0 0 34px;border-radius:50%;background:var(--green);display:grid;place-items:center;font-size:18px;border:1px solid #171717}
+.usercard p{margin:0;font-size:11px;line-height:1.4;color:#424a2e}.usercard b{display:block;font:9px 'DM Mono';text-transform:uppercase;letter-spacing:.1em;margin-bottom:3px;color:#303b17}
+.right .sectionlabel:first-of-type{margin-top:2px}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.state{border-radius:5px;padding:11px;min-height:230px;border:1.5px solid #171717;position:relative;overflow:hidden}
+.state.before{background:#fff0e9}.state.after{background:var(--cream)}
+.statehead{font:9px 'DM Mono';letter-spacing:.12em;text-transform:uppercase;color:#62594e;display:flex;align-items:center;gap:5px}
+.statehead:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--tomato)}
+.after .statehead:before{background:#79a91f}
+.state h4{font:600 16px Fraunces;margin:7px 0 4px}.state p{font-size:10px;line-height:1.4;color:#565047;margin:5px 0 0}
+.mock{height:142px;background:#fffdf9;border:1.5px solid #171717;border-radius:8px;margin:9px 0 7px;padding:10px;display:flex;flex-direction:column;justify-content:center;gap:6px;overflow:hidden;position:relative}
+.mock .tiny{font:8px 'DM Mono';color:#777064;letter-spacing:.06em}.mock .big{font:700 22px Fraunces}
+.mock .row{display:flex;justify-content:space-between;font-size:9px;color:#39352f;border-bottom:1px solid #eee6d8;padding:3px 0}
+.mock .pill{display:inline-block;border-radius:3px;padding:5px 7px;background:#ffe0d4;font-size:8px;width:max-content}
+.mock .btn{background:var(--tomato);color:white;border-radius:4px;text-align:center;padding:7px;font-size:8px;font-weight:700}
+.mock .greenbtn{background:var(--green);color:#24310e;border:1px solid #171717;border-radius:4px;text-align:center;padding:7px;font-size:8px;font-weight:700}
+.flowline{display:flex;align-items:center;justify-content:center;gap:6px;margin:7px 0;color:#50483b;font:9px 'DM Mono'}
+.flowline span{background:#fff;border:1px solid #171717;border-radius:3px;padding:5px 7px}.flowline b{color:var(--orange);font-size:15px}
+.benefit{margin:12px 0;background:#171717;color:white;padding:11px 13px;border-radius:4px;display:flex;align-items:center;gap:12px}
+.benefit .spark{font-size:25px;color:var(--sun);line-height:1}.benefit b{display:block;color:var(--sun);font:9px 'DM Mono';letter-spacing:.13em;text-transform:uppercase;margin-bottom:4px}
+.benefit p{font-size:11px;line-height:1.45;margin:0;color:#f6f1e7}
+.solutionbox{background:#fff5d9;padding:11px 13px;border:1px solid #ead9a9;border-radius:4px}
+.solutionbox p{font-size:11px;line-height:1.45;margin:5px 0 0;color:#4d4538}
+.details{margin-top:12px;border-top:1px solid var(--line);padding-top:7px}
+details{border-bottom:1px solid #e8dfca;padding:8px 0}
+summary{cursor:pointer;list-style:none;font:10px 'DM Mono';letter-spacing:.07em;text-transform:uppercase;color:#625a4d}
+summary:after{content:"＋";float:right;color:var(--orange)}details[open] summary:after{content:"−"}
+details p{font-size:10px;line-height:1.5;color:#565047;margin:8px 0 3px}
+.metric{margin-top:10px;font-size:10px;line-height:1.45;color:#565047;background:#f6f2e8;padding:9px 10px;border-radius:4px}
+.metric b{font:9px 'DM Mono';letter-spacing:.1em;text-transform:uppercase;color:#777064}
+.pagefoot{position:absolute;bottom:13px;left:34px;right:34px;display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:8px;color:#a09a8d;font:8px 'DM Mono';letter-spacing:.1em}
+.nav{display:flex;align-items:center;justify-content:space-between;max-width:1220px;margin:17px auto 0}
+.nav button{border:2px solid #171717;background:var(--sun);color:#171717;padding:10px 16px;border-radius:3px;font-size:11px;font-weight:700;box-shadow:0 3px 0 #171717}
+.nav button:disabled{opacity:.3;cursor:not-allowed}.nav span{font:10px 'DM Mono';color:#6c6559}
+.priorityboard{max-width:1220px;margin:34px auto 0;background:#171717;color:white;padding:22px 24px;border:2px solid #171717}
+.priorityboard h2{font:700 27px Fraunces;margin:0 0 6px}.priorityboard>p{font-size:11px;color:#d8d0c2;margin:0 0 16px}
+.prioritycols{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.pcol{padding:12px;background:#2a2926;border-top:5px solid var(--tomato)}
+.pcol:nth-child(2){border-color:var(--sun)}.pcol:nth-child(3){border-color:#d8cba8}.pcol:nth-child(4){border-color:#aaa}
+.pcol h4{font:10px 'DM Mono';text-transform:uppercase;letter-spacing:.1em;margin:0 0 9px}.pitem{font-size:10px;line-height:1.4;padding:8px 0;border-top:1px solid #514d45;color:#f0eadf}
+.method{max-width:1220px;margin:13px auto;color:#71695c;font-size:10px;line-height:1.55}
+@media(max-width:850px){.cover{grid-template-columns:1fr}.coverleft{min-height:350px}.coverart{min-height:280px}.chaptergrid{grid-template-columns:repeat(2,1fr)}.spread{grid-template-columns:1fr}.left{border-right:0;border-bottom:2px dashed #d8cdb7}.page{min-height:unset;padding:24px 22px 55px}.pagefoot{left:22px;right:22px}.prioritycols{grid-template-columns:1fr 1fr}.wrap{padding:10px 14px 30px}}
+@media(max-width:480px){.compare{grid-template-columns:1fr}.coverleft{padding:30px 25px}.chaptergrid{grid-template-columns:1fr 1fr}.priorityline{align-items:flex-start;flex-direction:column}.top span:nth-child(2){display:none}}
+</style></head>
+<body>
+<header class="top"><b>✳ THE PRODUCT FIELD JOURNAL</b><span>CHAPTER 03 / INDEPENDENT PRODUCT TEARDOWN</span><span>2026</span></header>
+<main class="wrap">
+<section class="cover">
+ <div class="coverleft"><div class="kicker">FIELD NOTES · 03 / SOCIAL DISCOVERY</div><div><h1>Scroll with purpose.<br><em>Discover more.</em></h1><p>Two observations about how people use Instagram: making room for intentional learning, and deciding whether unfollow notifications deserve a place in the product.</p></div><div class="coverfoot">PRODUCT TEARDOWN JOURNAL<br>OBSERVE → FRAME → IMPROVE → MEASURE</div></div>
+ <div class="coverart">
+ <svg viewBox="0 0 480 360" role="img" aria-label="Illustration of a social discovery phone with colourful content tiles">
+      <rect x="150" y="28" width="180" height="305" rx="28" fill="#171717"/>
+      <rect x="161" y="43" width="158" height="275" rx="19" fill="#fffaf8"/>
+      <rect x="174" y="62" width="132" height="88" rx="10" fill="#ff4fa3"/>
+      <circle cx="208" cy="105" r="22" fill="#ffb0c9"/><path d="M238 125 l23 -38 22 38Z" fill="#c51d73"/>
+      <rect x="174" y="163" width="60" height="60" rx="9" fill="#ff744d"/>
+      <rect x="244" y="163" width="62" height="60" rx="9" fill="#ffd65c"/>
+      <rect x="174" y="235" width="132" height="10" rx="5" fill="#171717"/>
+      <rect x="174" y="253" width="102" height="7" rx="4" fill="#d8c9cf"/>
+      <rect x="174" y="270" width="122" height="7" rx="4" fill="#d8c9cf"/>
+      <path d="M55 90 C85 45 115 45 133 80" fill="none" stroke="#c51d73" stroke-width="7" stroke-linecap="round"/>
+      <path d="M119 64 l16 16 -22 6" fill="none" stroke="#c51d73" stroke-width="7" stroke-linecap="round"/>
+      <path d="M348 255 C385 300 420 286 427 245" fill="none" stroke="#ff744d" stroke-width="7" stroke-linecap="round"/>
+      <path d="M407 260 l20 -15 7 23" fill="none" stroke="#ff744d" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="86" cy="250" r="27" fill="#ffd65c" stroke="#171717" stroke-width="4"/><text x="86" y="258" text-anchor="middle" font-size="24" fill="#171717">✳</text>
+    </svg><div class="sticker">2 moments to rethink ↗</div></div>
+</section>
+<div class="sectionbar"><h2>Choose an observation</h2><p>Jump straight to the moment you want to explore. Each spread separates the problem, the proposed change and the PM thinking behind it.</p></div>
+<div class="chaptergrid" id="jumps"></div>
+<section class="spread"><article class="page left" id="left"></article><article class="page right" id="right"></article></section>
+<div class="nav"><button id="prev" onclick="move(-1)">← Previous</button><span id="counter"></span><button id="next" onclick="move(1)">Next →</button></div>
+<section class="priorityboard" id="priorityboard"></section>
+<p class="method">Method note: These are product hypotheses based on observed friction, not claims of validated user research or live product behaviour. The interface visuals are illustrative concepts created to explain the proposed experience.</p>
+</main>
+<script>
+const chapter={"product": "Instagram", "subtitle": "Intentional discovery, learning & social behaviour", "intro": "People open Instagram to discover ideas, creators and current conversations—but can leave feeling distracted. This chapter explores how the experience could support more intentional discovery without treating existing educational content as something new.", "items": [{"id": "learning", "title": "I came to discover. I left distracted.", "tagline": "The opportunity is intentional discovery—not another content feed.", "priority": "High", "priorityReason": "A broader experience opportunity that could improve user control and perceived value, but needs sharper positioning and careful business validation.", "observation": "People often open Instagram to learn about a topic, understand a trend or discover useful information, but can drift into unrelated content and leave feeling that their time was not well spent.", "problem": "Educational creators, Reels, saved posts and recommendations already exist. The gap is not the absence of learning content; it is the lack of a sufficiently intentional way to guide discovery, organise useful content and balance it with entertainment.", "user": "People who use Instagram for a mix of entertainment, current awareness, inspiration and learning, but struggle to stay focused on the reason they opened the app.", "solution": "Explore optional learning-oriented preferences, topic-based discovery, collections for useful content and a lightweight daily recap. Keep personal entertainment preferences separate, and let users switch modes without making learning mandatory.", "before": "A user opens Instagram to learn about a topic. The feed mixes relevant posts with unrelated recommendations, making it easy to lose the original intent.", "after": "The user can choose a learning-oriented discovery view, follow topics, save useful posts into collections and return to them more deliberately.", "impact": "Users get more control over what they discover and can turn interesting content into something they can revisit. The goal is meaningful discovery, not simply longer sessions.", "metric": "Learning-view adoption and repeat use; saves to learning collections; return visits to saved learning content; user-rated relevance; impact on overall satisfaction and retention.", "validation": "Interview users about why they open Instagram and when they feel distracted. Prototype a lightweight topic preference and collection flow, then measure relevance and repeat value against the standard feed.", "tradeoff": "Instagram's engagement-driven business model may not always align with reducing unintentional scrolling. Avoid claiming educational content is new; the differentiation must come from user control, organisation and intentionality.", "visual": "learning"}, {"id": "unfollow", "title": "Someone unfollowed me. Should I be notified?", "tagline": "A visible signal is not always a valuable product feature.", "priority": "Low", "priorityReason": "Addresses a narrow social-status concern and could encourage unhealthy comparison without improving the core experience.", "observation": "A user may feel frustrated when someone follows them and later unfollows them, and may want Instagram to send a notification when this happens.", "problem": "The request is for visibility into a social change, but a notification could amplify social comparison, prompt unnecessary conflict and create more attention around follower counts.", "user": "Users who closely monitor follower changes or feel misled by follow-unfollow behaviour.", "solution": "Do not prioritise individual unfollow notifications. If users need account-level awareness, existing follower lists and privacy controls are a less intrusive starting point; validate the underlying need before proposing anything new.", "before": "A user notices a follower count change and may not know which person unfollowed them.", "after": "No new alert is introduced by default. The product avoids turning every social connection change into a potentially upsetting notification.", "impact": "The decision protects user well-being and notification quality while keeping the product focused on meaningful interactions.", "metric": "If reconsidered: notification opt-in, notification disable rate, reports of unwanted social pressure and user satisfaction—not simply notification opens.", "validation": "Understand whether the need is account security, creator audience management or personal reassurance. These are different jobs and should not be solved with one generic alert.", "tradeoff": "A notification may satisfy some users but increase anxiety and interpersonal friction for others. Low implementation effort alone does not make it a good priority.", "visual": "unfollow"}]};
+let index=0;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const pcls=p=>p.toLowerCase().replace(' ','-');
+function art(kind,after){
+ const b=(inside)=>`<div class="mock">${inside}</div>`;
+ if(kind==='quantity')return after?b(`<div class="tiny">PACK SIZE · VISUAL GUIDE</div><div style="display:flex;align-items:end;justify-content:space-around;height:82px"><div style="text-align:center"><div style="width:38px;height:48px;background:#d9efb2;border:2px solid #171717;border-radius:5px;margin:auto"></div><b>40 g</b></div><div style="text-align:center"><div style="width:55px;height:68px;background:#b9f52a;border:2px solid #171717;border-radius:5px;margin:auto"></div><b>80 g</b></div></div><div class="greenbtn">✓ Real pack + scale reference</div>`):b(`<div class="tiny">PRODUCT LISTING</div><div class="big">80 g</div><div class="pill">Weight shown</div><div class="tiny">How big is the pack? Is it enough?</div>`);
+ if(kind==='smallpacks')return after?b(`<div class="tiny">AVAILABLE PACK SIZES</div><div class="row"><span>Mini pack · 10 g</span><b>₹10</b></div><div class="row"><span>Regular · 40 g</span><b>₹40</b></div><div class="greenbtn">✓ Small packs in stock</div>`):b(`<div class="tiny">SEARCH RESULTS</div><div class="big">Large packs</div><div class="pill">Small option hard to find</div><div class="tiny">Open listings one by one</div>`);
+ if(kind==='coins')return after?b(`<div class="tiny">PM DECISION</div><div class="big">Not now</div><div class="pill">Validate demand first</div><div class="greenbtn">✓ Protect core focus</div>`):b(`<div class="tiny">CUSTOMER REQUEST</div><div class="big">Need change?</div><div class="pill">Coins + small notes</div><div class="tiny">Occasional, unclear demand</div>`);
+ if(kind==='learning')return after?b(`<div class="tiny">YOUR DISCOVERY</div><div class="row"><span>Learning topics</span><b>ON</b></div><div class="pill">Science · Finance · Culture</div><div class="greenbtn">✓ Save to learning collection</div>`):b(`<div class="tiny">YOUR FEED</div><div class="big">One more Reel…</div><div class="pill">Topic → unrelated content</div><div class="tiny">Original intent gets lost</div>`);
+ if(kind==='unfollow')return after?b(`<div class="tiny">NOTIFICATION CHOICE</div><div class="big">No alert</div><div class="pill">Avoid social pressure</div><div class="greenbtn">✓ Keep focus on meaningful use</div>`):b(`<div class="tiny">FOLLOWER COUNT</div><div class="big">−1 follower</div><div class="pill">Who unfollowed me?</div><div class="tiny">Request: instant alert</div>`);
+ if(kind==='disappearing')return after?b(`<div class="tiny">CHAT SETTINGS</div><div class="row"><span>Disappearing messages</span><b>24 hours</b></div><div class="greenbtn">✓ Setting change clearly shown</div>`):b(`<div class="tiny">CHAT SETTINGS</div><div class="big">Messages vanish?</div><div class="pill">Not sure what is retained</div><div class="tiny">Different expectations</div>`);
+ if(kind==='files')return after?b(`<div class="tiny">FILE TRANSFER</div><div class="row"><span>Upload</span><b>✓</b></div><div class="row"><span>Connection interrupted</span><b>!</b></div><div class="greenbtn">↻ Resume transfer</div>`):b(`<div class="tiny">SENDING FILE</div><div class="big">Upload paused</div><div class="pill">Start again?</div><div class="tiny">Status is unclear</div>`);
+ if(kind==='readreceipt')return after?b(`<div class="tiny">READ CONTROL · CONCEPT</div><div class="big">Undo read</div><div class="pill">Short recovery window</div><div class="greenbtn">✓ Clear privacy rules</div>`):b(`<div class="tiny">CHAT OPENED</div><div class="big">✓✓ Read</div><div class="pill">Marked unread later</div><div class="tiny">Receipt already sent</div>`);
+ return after?b(`<div class="tiny">SAFETY CHECK</div><div class="big">Suspicious link</div><div class="pill">Avoid sharing bank details</div><div class="greenbtn">Block sender · Report</div>`):b(`<div class="tiny">NEW MESSAGE</div><div class="big">Urgent! Tap here</div><div class="pill">Unexpected payment link</div><div class="tiny">Risk may go unnoticed</div>`);
+}
+function render(){
+ const x=chapter.items[index];
+ $('jumps').innerHTML=chapter.items.map((v,i)=>`<button class="jump ${i===index?'active':''}" onclick="select(${i})"><span class="num">0${i+1} / MOMENT</span><strong>${esc(v.title)}</strong><span class="priority p-${pcls(v.priority)}">${esc(v.priority)}</span></button>`).join('');
+ $('left').innerHTML=`<div class="pagehead"><b>03 / INSTAGRAM</b><span>THE OBSERVATION</span></div>
+ <div class="numtag">MOMENT 0${index+1} · WHAT I NOTICED</div><h3>${esc(x.title)}</h3><p class="tagline">${esc(x.tagline)}</p>
+ <div class="priorityline"><span class="priority p-${pcls(x.priority)}">${esc(x.priority)} priority</span><span class="reason">${esc(x.priorityReason)}</span></div>
+ <div class="observationbox"><div class="sectionlabel" style="margin:0 0 6px">THE MOMENT</div><p>${esc(x.observation)}</p></div>
+ <div class="problemcard"><div class="sectionlabel" style="margin:0;color:#a54a21">WHAT'S REALLY BROKEN?</div><p>${esc(x.problem)}</p></div>
+ <div class="usercard"><div class="usericon">◎</div><p><b>WHO FEELS IT?</b>${esc(x.user)}</p></div>
+ <div class="pagefoot"><span>NOTICE THE FRICTION</span><span>INSTAGRAM · 0${index+1}</span></div>`;
+ $('right').innerHTML=`<div class="pagehead"><b>THE PRODUCT OPPORTUNITY</b><span>BEFORE → AFTER</span></div>
+ <div class="sectionlabel">ONE GLANCE: WHAT CHANGES?</div><div class="compare">
+ <div class="state before"><div class="statehead">BEFORE · FRICTION</div>${art(x.visual,false)}<h4>The confusing moment</h4><p>${esc(x.before)}</p></div>
+ <div class="state after"><div class="statehead">AFTER · PROPOSED</div>${art(x.visual,true)}<h4>The clearer moment</h4><p>${esc(x.after)}</p></div></div>
+ <div class="flowline"><span>Confusion</span><b>→</b><span>Clarity</span><b>→</b><span>Confidence</span></div>
+ <div class="benefit"><div class="spark">✳</div><div><b>WHY IT MATTERS TO THE USER</b><p>${esc(x.impact)}</p></div></div>
+ <div class="solutionbox"><div class="sectionlabel" style="margin:0">THE PRODUCT CHANGE</div><p>${esc(x.solution)}</p></div>
+ <div class="details">
+ <details><summary>PM lens · How I would validate it</summary><p>${esc(x.validation)}</p></details>
+ <details><summary>PM lens · Trade-off to consider</summary><p>${esc(x.tradeoff)}</p></details>
+ <div class="metric"><b>HOW SUCCESS IS MEASURED</b><br>${esc(x.metric)}</div></div>
+ <div class="pagefoot"><span>DEFINE · DESIGN · VALIDATE · MEASURE</span><span>FIELD NOTES / 03</span></div>`;
+ $('counter').textContent=`OBSERVATION ${index+1} OF ${chapter.items.length}`;
+ $('prev').disabled=index===0;$('next').disabled=index===chapter.items.length-1;
+ $('priorityboard').innerHTML=`<h2>The priority map</h2><p>Ranked by potential user impact and urgency. This is a starting hypothesis to validate with evidence.</p><div class="prioritycols">${['Very high','High','Medium','Low'].map(level=>`<div class="pcol"><h4>${level} priority</h4>${chapter.items.filter(v=>v.priority===level).map(v=>`<div class="pitem">${esc(v.title)}</div>`).join('')||'<div class="pitem">No observations in this tier</div>'}</div>`).join('')}</div>`;
+}
+function select(i){index=i;render();document.querySelector('.spread').scrollIntoView({behavior:'smooth',block:'start'})}
+function move(d){select(Math.max(0,Math.min(chapter.items.length-1,index+d)))}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)});
+render();
+</script></body></html>

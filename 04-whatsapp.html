@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Field Journal 04 — WhatsApp</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap');
+:root{--ink:#171717;--paper:#fbfffc;--sun:#25d366;--orange:#128c50;--tomato:#075e3b;--cream:#e5f8ec;--muted:#68645c;--line:#d1e9d9;--green:#25d366}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif}button{font:inherit;cursor:pointer}
+.top{max-width:1400px;margin:auto;padding:15px 26px;display:flex;justify-content:space-between;align-items:center;font:10px 'DM Mono';letter-spacing:.13em;text-transform:uppercase;color:#625d53}
+.top b{color:#171717}.wrap{max-width:1320px;margin:auto;padding:12px 28px 42px}
+.cover{background:var(--sun);color:var(--ink);min-height:390px;display:grid;grid-template-columns:1.08fr .92fr;position:relative;overflow:hidden;box-shadow:12px 13px 0 #171717;margin:10px auto 25px}
+.coverleft{padding:40px 52px;display:flex;flex-direction:column;justify-content:space-between;position:relative;z-index:2}
+.kicker,.mono{font:10px 'DM Mono';letter-spacing:.15em;text-transform:uppercase}
+.cover h1{font:700 clamp(48px,6vw,78px)/.91 Fraunces;margin:26px 0 15px;letter-spacing:-.045em;max-width:650px}
+.cover h1 em{font-style:normal;color:var(--tomato)}
+.cover p{max-width:490px;font-size:14px;line-height:1.55;color:#3d3524}
+.coverfoot{font:10px 'DM Mono';letter-spacing:.13em;line-height:1.9}
+.coverart{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;min-height:340px}
+.coverart svg{width:min(94%,470px);height:auto;filter:drop-shadow(10px 12px 0 #171717)}
+.sticker{position:absolute;right:7%;bottom:8%;background:var(--orange);color:#fff;padding:12px 16px;transform:rotate(-7deg);font:600 16px Fraunces;box-shadow:4px 5px 0 #171717}
+.sectionbar{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:30px 0 14px}
+.sectionbar h2{font:700 30px Fraunces;margin:0}.sectionbar p{max-width:560px;color:#655f54;font-size:12px;line-height:1.5;margin:0}
+.chaptergrid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:20px}
+.jump{border:2px solid #171717;text-align:left;padding:13px;min-height:120px;border-radius:4px;background:#fffdf7;color:var(--ink);box-shadow:0 4px 0 #171717;transition:.16s}
+.jump:hover{transform:translateY(-3px);box-shadow:0 7px 0 #171717}.jump.active{background:var(--sun)}
+.jump .num{font:10px 'DM Mono';color:#655f54}.jump strong{display:block;font:600 16px/1.08 Fraunces;margin:10px 0 9px}
+.priority{display:inline-block;padding:5px 8px;border-radius:3px;font:9px 'DM Mono';text-transform:uppercase;letter-spacing:.06em;border:1px solid #171717}
+.p-very-high{background:#ffb39c;color:#4b1c0d}.p-high{background:#ffdf7c;color:#4d3700}.p-medium{background:#e8e0c8;color:#514a3d}.p-low{background:#eee;color:#555}
+.spread{display:grid;grid-template-columns:1fr 1fr;max-width:1220px;margin:0 auto;background:var(--paper);border:2px solid #171717;box-shadow:0 12px 0 #171717;position:relative}
+.page{padding:28px 34px 54px;min-height:650px;position:relative}.left{border-right:2px dashed #d8cdb7}
+.pagehead{display:flex;justify-content:space-between;border-bottom:2px solid #171717;padding-bottom:10px;margin-bottom:18px;color:#716b60;font:9px 'DM Mono';letter-spacing:.13em;text-transform:uppercase}
+.pagehead b{color:var(--tomato)}.numtag{font:10px 'DM Mono';color:#777064;letter-spacing:.12em;text-transform:uppercase;margin:0 0 9px}
+h3{font:700 clamp(29px,3.2vw,41px)/1.0 Fraunces;letter-spacing:-.035em;margin:0 0 9px}
+.tagline{font-size:13px;color:#696257;margin:0 0 13px}
+.priorityline{display:flex;align-items:center;gap:10px;margin:12px 0 17px}.reason{font-size:10px;color:#686157;line-height:1.4}
+.sectionlabel{font:9px 'DM Mono';letter-spacing:.13em;text-transform:uppercase;color:#8b7c60;margin:16px 0 7px}
+.observationbox{background:var(--cream);border:1px solid #e8d9ad;padding:12px 14px;border-radius:5px}
+.observationbox p{font-size:12px;line-height:1.5;margin:0}
+.problemcard{background:#fff0e7;border-left:5px solid var(--orange);padding:12px 14px;margin:12px 0}
+.problemcard p{font-size:12px;line-height:1.5;margin:5px 0 0;color:#3f352e}
+.usercard{display:flex;gap:10px;align-items:center;background:#eff6d9;padding:10px 12px;margin-top:12px;border-radius:5px}
+.usericon{width:34px;height:34px;flex:0 0 34px;border-radius:50%;background:var(--green);display:grid;place-items:center;font-size:18px;border:1px solid #171717}
+.usercard p{margin:0;font-size:11px;line-height:1.4;color:#424a2e}.usercard b{display:block;font:9px 'DM Mono';text-transform:uppercase;letter-spacing:.1em;margin-bottom:3px;color:#303b17}
+.right .sectionlabel:first-of-type{margin-top:2px}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.state{border-radius:5px;padding:11px;min-height:230px;border:1.5px solid #171717;position:relative;overflow:hidden}
+.state.before{background:#fff0e9}.state.after{background:var(--cream)}
+.statehead{font:9px 'DM Mono';letter-spacing:.12em;text-transform:uppercase;color:#62594e;display:flex;align-items:center;gap:5px}
+.statehead:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--tomato)}
+.after .statehead:before{background:#79a91f}
+.state h4{font:600 16px Fraunces;margin:7px 0 4px}.state p{font-size:10px;line-height:1.4;color:#565047;margin:5px 0 0}
+.mock{height:142px;background:#fffdf9;border:1.5px solid #171717;border-radius:8px;margin:9px 0 7px;padding:10px;display:flex;flex-direction:column;justify-content:center;gap:6px;overflow:hidden;position:relative}
+.mock .tiny{font:8px 'DM Mono';color:#777064;letter-spacing:.06em}.mock .big{font:700 22px Fraunces}
+.mock .row{display:flex;justify-content:space-between;font-size:9px;color:#39352f;border-bottom:1px solid #eee6d8;padding:3px 0}
+.mock .pill{display:inline-block;border-radius:3px;padding:5px 7px;background:#ffe0d4;font-size:8px;width:max-content}
+.mock .btn{background:var(--tomato);color:white;border-radius:4px;text-align:center;padding:7px;font-size:8px;font-weight:700}
+.mock .greenbtn{background:var(--green);color:#24310e;border:1px solid #171717;border-radius:4px;text-align:center;padding:7px;font-size:8px;font-weight:700}
+.flowline{display:flex;align-items:center;justify-content:center;gap:6px;margin:7px 0;color:#50483b;font:9px 'DM Mono'}
+.flowline span{background:#fff;border:1px solid #171717;border-radius:3px;padding:5px 7px}.flowline b{color:var(--orange);font-size:15px}
+.benefit{margin:12px 0;background:#171717;color:white;padding:11px 13px;border-radius:4px;display:flex;align-items:center;gap:12px}
+.benefit .spark{font-size:25px;color:var(--sun);line-height:1}.benefit b{display:block;color:var(--sun);font:9px 'DM Mono';letter-spacing:.13em;text-transform:uppercase;margin-bottom:4px}
+.benefit p{font-size:11px;line-height:1.45;margin:0;color:#f6f1e7}
+.solutionbox{background:#fff5d9;padding:11px 13px;border:1px solid #ead9a9;border-radius:4px}
+.solutionbox p{font-size:11px;line-height:1.45;margin:5px 0 0;color:#4d4538}
+.details{margin-top:12px;border-top:1px solid var(--line);padding-top:7px}
+details{border-bottom:1px solid #e8dfca;padding:8px 0}
+summary{cursor:pointer;list-style:none;font:10px 'DM Mono';letter-spacing:.07em;text-transform:uppercase;color:#625a4d}
+summary:after{content:"＋";float:right;color:var(--orange)}details[open] summary:after{content:"−"}
+details p{font-size:10px;line-height:1.5;color:#565047;margin:8px 0 3px}
+.metric{margin-top:10px;font-size:10px;line-height:1.45;color:#565047;background:#f6f2e8;padding:9px 10px;border-radius:4px}
+.metric b{font:9px 'DM Mono';letter-spacing:.1em;text-transform:uppercase;color:#777064}
+.pagefoot{position:absolute;bottom:13px;left:34px;right:34px;display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:8px;color:#a09a8d;font:8px 'DM Mono';letter-spacing:.1em}
+.nav{display:flex;align-items:center;justify-content:space-between;max-width:1220px;margin:17px auto 0}
+.nav button{border:2px solid #171717;background:var(--sun);color:#171717;padding:10px 16px;border-radius:3px;font-size:11px;font-weight:700;box-shadow:0 3px 0 #171717}
+.nav button:disabled{opacity:.3;cursor:not-allowed}.nav span{font:10px 'DM Mono';color:#6c6559}
+.priorityboard{max-width:1220px;margin:34px auto 0;background:#171717;color:white;padding:22px 24px;border:2px solid #171717}
+.priorityboard h2{font:700 27px Fraunces;margin:0 0 6px}.priorityboard>p{font-size:11px;color:#d8d0c2;margin:0 0 16px}
+.prioritycols{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.pcol{padding:12px;background:#2a2926;border-top:5px solid var(--tomato)}
+.pcol:nth-child(2){border-color:var(--sun)}.pcol:nth-child(3){border-color:#d8cba8}.pcol:nth-child(4){border-color:#aaa}
+.pcol h4{font:10px 'DM Mono';text-transform:uppercase;letter-spacing:.1em;margin:0 0 9px}.pitem{font-size:10px;line-height:1.4;padding:8px 0;border-top:1px solid #514d45;color:#f0eadf}
+.method{max-width:1220px;margin:13px auto;color:#71695c;font-size:10px;line-height:1.55}
+@media(max-width:850px){.cover{grid-template-columns:1fr}.coverleft{min-height:350px}.coverart{min-height:280px}.chaptergrid{grid-template-columns:repeat(2,1fr)}.spread{grid-template-columns:1fr}.left{border-right:0;border-bottom:2px dashed #d8cdb7}.page{min-height:unset;padding:24px 22px 55px}.pagefoot{left:22px;right:22px}.prioritycols{grid-template-columns:1fr 1fr}.wrap{padding:10px 14px 30px}}
+@media(max-width:480px){.compare{grid-template-columns:1fr}.coverleft{padding:30px 25px}.chaptergrid{grid-template-columns:1fr 1fr}.priorityline{align-items:flex-start;flex-direction:column}.top span:nth-child(2){display:none}}
+</style></head>
+<body>
+<header class="top"><b>✳ THE PRODUCT FIELD JOURNAL</b><span>CHAPTER 04 / INDEPENDENT PRODUCT TEARDOWN</span><span>2026</span></header>
+<main class="wrap">
+<section class="cover">
+ <div class="coverleft"><div class="kicker">FIELD NOTES · 04 / COMMUNICATION</div><div><h1>Messages matter.<br><em>Trust matters more.</em></h1><p>Four moments in everyday messaging where clearer controls, more reliable sharing and privacy-conscious safety support could improve the experience.</p></div><div class="coverfoot">PRODUCT TEARDOWN JOURNAL<br>OBSERVE → FRAME → IMPROVE → MEASURE</div></div>
+ <div class="coverart">
+ <svg viewBox="0 0 480 360" role="img" aria-label="Illustration of a messaging phone with chat bubbles and a shield">
+      <rect x="150" y="25" width="180" height="310" rx="28" fill="#171717"/>
+      <rect x="161" y="40" width="158" height="280" rx="18" fill="#fbfffc"/>
+      <rect x="176" y="66" width="105" height="42" rx="12" fill="#e5f8ec" stroke="#128c50" stroke-width="2"/>
+      <rect x="199" y="119" width="105" height="44" rx="12" fill="#25d366"/>
+      <rect x="176" y="174" width="112" height="54" rx="12" fill="#e5f8ec" stroke="#128c50" stroke-width="2"/>
+      <rect x="190" y="189" width="82" height="6" rx="3" fill="#128c50"/>
+      <rect x="190" y="204" width="62" height="6" rx="3" fill="#128c50"/>
+      <path d="M85 95 l42 16 v35 c0 34 -23 55 -42 65 -19 -10 -42 -31 -42 -65 v-35Z" fill="#25d366" stroke="#171717" stroke-width="5"/>
+      <path d="M66 143 l14 14 27 -31" fill="none" stroke="#075e3b" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="385" cy="245" r="43" fill="#e5f8ec" stroke="#171717" stroke-width="4"/>
+      <path d="M365 245 l14 14 28 -31" fill="none" stroke="#128c50" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M350 82 q35 -30 69 0" fill="none" stroke="#128c50" stroke-width="7" stroke-linecap="round"/>
+    </svg><div class="sticker">4 moments to rethink ↗</div></div>
+</section>
+<div class="sectionbar"><h2>Choose an observation</h2><p>Jump straight to the moment you want to explore. Each spread separates the problem, the proposed change and the PM thinking behind it.</p></div>
+<div class="chaptergrid" id="jumps"></div>
+<section class="spread"><article class="page left" id="left"></article><article class="page right" id="right"></article></section>
+<div class="nav"><button id="prev" onclick="move(-1)">← Previous</button><span id="counter"></span><button id="next" onclick="move(1)">Next →</button></div>
+<section class="priorityboard" id="priorityboard"></section>
+<p class="method">Method note: These are product hypotheses based on observed friction, not claims of validated user research or live product behaviour. The interface visuals are illustrative concepts created to explain the proposed experience.</p>
+</main>
+<script>
+const chapter={"product": "WhatsApp", "subtitle": "Privacy, communication reliability & user safety", "intro": "Messaging depends on trust: people need to understand what is temporary, know whether a message was read, share files reliably and recognise suspicious activity. Four observations explore those moments without ignoring privacy or existing functionality.", "items": [{"id": "disappearing", "title": "Disappearing messages: did we both agree?", "tagline": "The issue is transparency and consent—not removing the feature.", "priority": "Medium", "priorityReason": "Privacy preferences differ. The opportunity is to make the implications and setting changes clearer to everyone in the conversation.", "observation": "Some users want conversations to remain available, while others prefer temporary messages. A change to disappearing-message settings can affect what both participants expect to be retained.", "problem": "Completely removing disappearing messages would ignore legitimate privacy needs. The more useful question is whether participants clearly understand when the setting is active and what it means for their conversation.", "user": "People using WhatsApp for personal, family or work conversations where message retention expectations differ.", "solution": "Improve the visibility of temporary-message settings, clearly communicate when the setting changes, and explore consent-aware ways to preserve important information without undermining privacy.", "before": "A user may overlook the temporary-message setting or misunderstand what will remain available after the selected duration.", "after": "The chat makes the active setting and any change more noticeable, with plain-language information about what will happen to messages.", "impact": "Both participants can make more informed choices about message retention, reducing surprises and misunderstandings.", "metric": "User understanding of the setting; accidental loss complaints; setting-change awareness; support contacts related to disappearing messages.", "validation": "Test whether users can correctly explain the current setting and its implications. Explore which changes need stronger notices without creating excessive prompts.", "tradeoff": "More warnings can create notification fatigue. Any consent or retention mechanism must respect privacy expectations and avoid implying that screenshots or copies can be prevented.", "visual": "disappearing"}, {"id": "files", "title": "Can WhatsApp send even bigger files?", "tagline": "The stronger opportunity may be reliability, not a bigger limit.", "priority": "Low", "priorityReason": "A generic request to raise the limit is weak because WhatsApp already supports substantial file sharing; a specific reliability gap needs evidence.", "observation": "Users may experience difficulty when sharing large files, particularly if an upload or download is interrupted or the recipient cannot easily retrieve the file.", "problem": "Simply increasing the file-size limit does not establish an unmet need. The more specific friction may be upload reliability, transfer recovery, download management or clarity about file status.", "user": "People sharing large documents, videos or work files over mobile networks or between devices.", "solution": "Do not prioritise a blanket increase in the file limit. Investigate interrupted transfers, retry behaviour and download management, then improve the specific failure point if evidence supports it.", "before": "A large file transfer is interrupted and the user is unsure whether it will resume, needs to restart or has failed.", "after": "The interface clearly shows transfer status and offers a reliable retry or resume path where technically supported.", "impact": "Users spend less time repeating failed transfers and have clearer expectations about whether a file has reached the recipient.", "metric": "Large-file transfer completion rate; retry success rate; time to successful transfer; file-sharing support complaints.", "validation": "Analyse transfer failures by network quality, file size and device. Confirm whether users are hitting the current limit or facing reliability issues below it.", "tradeoff": "Reliability improvements require engineering and infrastructure work. Avoid increasing limits without understanding bandwidth, storage and abuse implications.", "visual": "files"}, {"id": "readreceipt", "title": "I opened it by mistake. Can I undo that?", "tagline": "Marking a chat unread does not undo a read receipt.", "priority": "Medium", "priorityReason": "A recognisable user-control gap, but the proposed reversal needs careful privacy and expectation testing.", "observation": "A user accidentally opens a message and then marks the chat as unread, hoping the other person will not know it has already been seen.", "problem": "Marking a chat unread is a reminder for the recipient; it does not reverse a read receipt that may already have been sent. The user's actual need is to recover from an accidental read action.", "user": "People who open a message unintentionally, are busy and want to respond later, or need more control over when they signal that they have read something.", "solution": "Investigate a short-window read-receipt undo or delay mechanism, with clear rules and privacy expectations. Do not present the existing “mark unread” action as if it reverses the sender's read status.", "before": "The user opens a chat accidentally. Even after marking it unread, the sender may already see the message as read.", "after": "A clearly defined, time-limited recovery option could let the user correct an accidental read action, if feasible and consistent with both users' expectations.", "impact": "Users may feel more in control of their availability and avoid signalling that they are ready to respond when they are not.", "metric": "Accidental-read complaints; use and undo success rate; user understanding; privacy-related complaints from both sides.", "validation": "Test the mental model with users and assess how read receipts behave across devices and notification states. Explore abuse cases before proposing a final interaction.", "tradeoff": "Undoing a receipt after it has been delivered may not be technically or socially straightforward. A delayed receipt could also reduce the usefulness of read indicators.", "visual": "readreceipt"}, {"id": "scam", "title": "This message looks suspicious. Pause before you tap.", "tagline": "A strong safety opportunity—designed around end-to-end encryption.", "priority": "Very high", "priorityReason": "Scams can expose users to financial and personal harm. Prevention and timely warnings can protect trust in messaging.", "observation": "A user may receive a suspicious link, an unusual payment request or a message using familiar scam patterns, but may not recognise the risk before interacting.", "problem": "Users are often expected to identify suspicious behaviour themselves. A warning that arrives before a risky action could give them a moment to pause and choose a safer next step.", "user": "People receiving unexpected links, urgent payment requests or messages from unknown or compromised accounts.", "solution": "Explore privacy-conscious detection using suspicious-link intelligence, on-device signals where appropriate, user reports and clear warning patterns. Offer simple actions to block or report without claiming every private message can be scanned on company servers.", "before": "A message contains an unexpected link or urgent payment request. The user may tap before recognising warning signs.", "after": "A contextual warning appears before opening a link identified as risky, explaining the concern and offering options to go back, block or report.", "impact": "Users get an additional chance to recognise risk before acting, strengthening safety and trust without promising perfect scam detection.", "metric": "Confirmed scam-link interaction rate; warning precision and false-positive rate; user reports; block/report completion; repeat scam exposure.", "validation": "Start with link reputation and reported scam patterns. Test warning accuracy and comprehension, and assess on-device or privacy-preserving approaches before expanding scope.", "tradeoff": "False positives can erode trust and disrupt legitimate conversations. WhatsApp's end-to-end encryption means the design must not assume unrestricted server-side access to private message content.", "visual": "scam"}]};
+let index=0;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const pcls=p=>p.toLowerCase().replace(' ','-');
+function art(kind,after){
+ const b=(inside)=>`<div class="mock">${inside}</div>`;
+ if(kind==='quantity')return after?b(`<div class="tiny">PACK SIZE · VISUAL GUIDE</div><div style="display:flex;align-items:end;justify-content:space-around;height:82px"><div style="text-align:center"><div style="width:38px;height:48px;background:#d9efb2;border:2px solid #171717;border-radius:5px;margin:auto"></div><b>40 g</b></div><div style="text-align:center"><div style="width:55px;height:68px;background:#b9f52a;border:2px solid #171717;border-radius:5px;margin:auto"></div><b>80 g</b></div></div><div class="greenbtn">✓ Real pack + scale reference</div>`):b(`<div class="tiny">PRODUCT LISTING</div><div class="big">80 g</div><div class="pill">Weight shown</div><div class="tiny">How big is the pack? Is it enough?</div>`);
+ if(kind==='smallpacks')return after?b(`<div class="tiny">AVAILABLE PACK SIZES</div><div class="row"><span>Mini pack · 10 g</span><b>₹10</b></div><div class="row"><span>Regular · 40 g</span><b>₹40</b></div><div class="greenbtn">✓ Small packs in stock</div>`):b(`<div class="tiny">SEARCH RESULTS</div><div class="big">Large packs</div><div class="pill">Small option hard to find</div><div class="tiny">Open listings one by one</div>`);
+ if(kind==='coins')return after?b(`<div class="tiny">PM DECISION</div><div class="big">Not now</div><div class="pill">Validate demand first</div><div class="greenbtn">✓ Protect core focus</div>`):b(`<div class="tiny">CUSTOMER REQUEST</div><div class="big">Need change?</div><div class="pill">Coins + small notes</div><div class="tiny">Occasional, unclear demand</div>`);
+ if(kind==='learning')return after?b(`<div class="tiny">YOUR DISCOVERY</div><div class="row"><span>Learning topics</span><b>ON</b></div><div class="pill">Science · Finance · Culture</div><div class="greenbtn">✓ Save to learning collection</div>`):b(`<div class="tiny">YOUR FEED</div><div class="big">One more Reel…</div><div class="pill">Topic → unrelated content</div><div class="tiny">Original intent gets lost</div>`);
+ if(kind==='unfollow')return after?b(`<div class="tiny">NOTIFICATION CHOICE</div><div class="big">No alert</div><div class="pill">Avoid social pressure</div><div class="greenbtn">✓ Keep focus on meaningful use</div>`):b(`<div class="tiny">FOLLOWER COUNT</div><div class="big">−1 follower</div><div class="pill">Who unfollowed me?</div><div class="tiny">Request: instant alert</div>`);
+ if(kind==='disappearing')return after?b(`<div class="tiny">CHAT SETTINGS</div><div class="row"><span>Disappearing messages</span><b>24 hours</b></div><div class="greenbtn">✓ Setting change clearly shown</div>`):b(`<div class="tiny">CHAT SETTINGS</div><div class="big">Messages vanish?</div><div class="pill">Not sure what is retained</div><div class="tiny">Different expectations</div>`);
+ if(kind==='files')return after?b(`<div class="tiny">FILE TRANSFER</div><div class="row"><span>Upload</span><b>✓</b></div><div class="row"><span>Connection interrupted</span><b>!</b></div><div class="greenbtn">↻ Resume transfer</div>`):b(`<div class="tiny">SENDING FILE</div><div class="big">Upload paused</div><div class="pill">Start again?</div><div class="tiny">Status is unclear</div>`);
+ if(kind==='readreceipt')return after?b(`<div class="tiny">READ CONTROL · CONCEPT</div><div class="big">Undo read</div><div class="pill">Short recovery window</div><div class="greenbtn">✓ Clear privacy rules</div>`):b(`<div class="tiny">CHAT OPENED</div><div class="big">✓✓ Read</div><div class="pill">Marked unread later</div><div class="tiny">Receipt already sent</div>`);
+ return after?b(`<div class="tiny">SAFETY CHECK</div><div class="big">Suspicious link</div><div class="pill">Avoid sharing bank details</div><div class="greenbtn">Block sender · Report</div>`):b(`<div class="tiny">NEW MESSAGE</div><div class="big">Urgent! Tap here</div><div class="pill">Unexpected payment link</div><div class="tiny">Risk may go unnoticed</div>`);
+}
+function render(){
+ const x=chapter.items[index];
+ $('jumps').innerHTML=chapter.items.map((v,i)=>`<button class="jump ${i===index?'active':''}" onclick="select(${i})"><span class="num">0${i+1} / MOMENT</span><strong>${esc(v.title)}</strong><span class="priority p-${pcls(v.priority)}">${esc(v.priority)}</span></button>`).join('');
+ $('left').innerHTML=`<div class="pagehead"><b>04 / WHATSAPP</b><span>THE OBSERVATION</span></div>
+ <div class="numtag">MOMENT 0${index+1} · WHAT I NOTICED</div><h3>${esc(x.title)}</h3><p class="tagline">${esc(x.tagline)}</p>
+ <div class="priorityline"><span class="priority p-${pcls(x.priority)}">${esc(x.priority)} priority</span><span class="reason">${esc(x.priorityReason)}</span></div>
+ <div class="observationbox"><div class="sectionlabel" style="margin:0 0 6px">THE MOMENT</div><p>${esc(x.observation)}</p></div>
+ <div class="problemcard"><div class="sectionlabel" style="margin:0;color:#a54a21">WHAT'S REALLY BROKEN?</div><p>${esc(x.problem)}</p></div>
+ <div class="usercard"><div class="usericon">◎</div><p><b>WHO FEELS IT?</b>${esc(x.user)}</p></div>
+ <div class="pagefoot"><span>NOTICE THE FRICTION</span><span>WHATSAPP · 0${index+1}</span></div>`;
+ $('right').innerHTML=`<div class="pagehead"><b>THE PRODUCT OPPORTUNITY</b><span>BEFORE → AFTER</span></div>
+ <div class="sectionlabel">ONE GLANCE: WHAT CHANGES?</div><div class="compare">
+ <div class="state before"><div class="statehead">BEFORE · FRICTION</div>${art(x.visual,false)}<h4>The confusing moment</h4><p>${esc(x.before)}</p></div>
+ <div class="state after"><div class="statehead">AFTER · PROPOSED</div>${art(x.visual,true)}<h4>The clearer moment</h4><p>${esc(x.after)}</p></div></div>
+ <div class="flowline"><span>Confusion</span><b>→</b><span>Clarity</span><b>→</b><span>Confidence</span></div>
+ <div class="benefit"><div class="spark">✳</div><div><b>WHY IT MATTERS TO THE USER</b><p>${esc(x.impact)}</p></div></div>
+ <div class="solutionbox"><div class="sectionlabel" style="margin:0">THE PRODUCT CHANGE</div><p>${esc(x.solution)}</p></div>
+ <div class="details">
+ <details><summary>PM lens · How I would validate it</summary><p>${esc(x.validation)}</p></details>
+ <details><summary>PM lens · Trade-off to consider</summary><p>${esc(x.tradeoff)}</p></details>
+ <div class="metric"><b>HOW SUCCESS IS MEASURED</b><br>${esc(x.metric)}</div></div>
+ <div class="pagefoot"><span>DEFINE · DESIGN · VALIDATE · MEASURE</span><span>FIELD NOTES / 04</span></div>`;
+ $('counter').textContent=`OBSERVATION ${index+1} OF ${chapter.items.length}`;
+ $('prev').disabled=index===0;$('next').disabled=index===chapter.items.length-1;
+ $('priorityboard').innerHTML=`<h2>The priority map</h2><p>Ranked by potential user impact and urgency. This is a starting hypothesis to validate with evidence.</p><div class="prioritycols">${['Very high','High','Medium','Low'].map(level=>`<div class="pcol"><h4>${level} priority</h4>${chapter.items.filter(v=>v.priority===level).map(v=>`<div class="pitem">${esc(v.title)}</div>`).join('')||'<div class="pitem">No observations in this tier</div>'}</div>`).join('')}</div>`;
+}
+function select(i){index=i;render();document.querySelector('.spread').scrollIntoView({behavior:'smooth',block:'start'})}
+function move(d){select(Math.max(0,Math.min(chapter.items.length-1,index+d)))}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)});
+render();
+</script></body></html>

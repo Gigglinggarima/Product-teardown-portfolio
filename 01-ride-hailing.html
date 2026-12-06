@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Field Journal 01 — Ride-hailing</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap');
+:root{--ink:#171717;--paper:#fffdf7;--sun:#ffd52f;--orange:#ff6b24;--tomato:#f04424;--cream:#fff4d6;--muted:#68645c;--line:#e8dfca;--green:#b8e34b}
+*{box-sizing:border-box}body{margin:0;background:#f5eee0;color:var(--ink);font-family:'DM Sans',sans-serif}button{font:inherit;cursor:pointer}
+.top{max-width:1400px;margin:auto;padding:15px 26px;display:flex;justify-content:space-between;align-items:center;font:10px 'DM Mono';letter-spacing:.13em;text-transform:uppercase;color:#625d53}
+.top b{color:#171717}.wrap{max-width:1320px;margin:auto;padding:12px 28px 42px}
+.cover{background:var(--sun);color:var(--ink);min-height:390px;display:grid;grid-template-columns:1.08fr .92fr;position:relative;overflow:hidden;box-shadow:12px 13px 0 #171717;margin:10px auto 25px}
+.coverleft{padding:40px 52px;display:flex;flex-direction:column;justify-content:space-between;position:relative;z-index:2}
+.kicker,.mono{font:10px 'DM Mono';letter-spacing:.15em;text-transform:uppercase}
+.cover h1{font:700 clamp(48px,6vw,78px)/.91 Fraunces;margin:26px 0 15px;letter-spacing:-.045em;max-width:650px}
+.cover h1 em{font-style:normal;color:var(--tomato)}
+.cover p{max-width:490px;font-size:14px;line-height:1.55;color:#3d3524}
+.coverfoot{font:10px 'DM Mono';letter-spacing:.13em;line-height:1.9}
+.coverart{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;min-height:340px}
+.coverart svg{width:min(94%,470px);height:auto;filter:drop-shadow(10px 12px 0 #171717)}
+.sticker{position:absolute;right:7%;bottom:8%;background:var(--orange);color:#fff;padding:12px 16px;transform:rotate(-7deg);font:600 16px Fraunces;box-shadow:4px 5px 0 #171717}
+.sectionbar{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:30px 0 14px}
+.sectionbar h2{font:700 30px Fraunces;margin:0}.sectionbar p{max-width:560px;color:#655f54;font-size:12px;line-height:1.5;margin:0}
+.chaptergrid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:20px}
+.jump{border:2px solid #171717;text-align:left;padding:13px;min-height:120px;border-radius:4px;background:#fffdf7;color:var(--ink);box-shadow:0 4px 0 #171717;transition:.16s}
+.jump:hover{transform:translateY(-3px);box-shadow:0 7px 0 #171717}.jump.active{background:var(--sun)}
+.jump .num{font:10px 'DM Mono';color:#655f54}.jump strong{display:block;font:600 16px/1.08 Fraunces;margin:10px 0 9px}
+.priority{display:inline-block;padding:5px 8px;border-radius:3px;font:9px 'DM Mono';text-transform:uppercase;letter-spacing:.06em;border:1px solid #171717}
+.p-very-high{background:#ffb39c;color:#4b1c0d}.p-high{background:#ffdf7c;color:#4d3700}.p-medium{background:#e8e0c8;color:#514a3d}.p-low{background:#eee;color:#555}
+.spread{display:grid;grid-template-columns:1fr 1fr;max-width:1220px;margin:0 auto;background:var(--paper);border:2px solid #171717;box-shadow:0 12px 0 #171717;position:relative}
+.page{padding:28px 34px 54px;min-height:650px;position:relative}.left{border-right:2px dashed #d8cdb7}
+.pagehead{display:flex;justify-content:space-between;border-bottom:2px solid #171717;padding-bottom:10px;margin-bottom:18px;color:#716b60;font:9px 'DM Mono';letter-spacing:.13em;text-transform:uppercase}
+.pagehead b{color:var(--tomato)}.numtag{font:10px 'DM Mono';color:#777064;letter-spacing:.12em;text-transform:uppercase;margin:0 0 9px}
+h3{font:700 clamp(29px,3.2vw,41px)/1.0 Fraunces;letter-spacing:-.035em;margin:0 0 9px}
+.tagline{font-size:13px;color:#696257;margin:0 0 13px}
+.priorityline{display:flex;align-items:center;gap:10px;margin:12px 0 17px}.reason{font-size:10px;color:#686157;line-height:1.4}
+.sectionlabel{font:9px 'DM Mono';letter-spacing:.13em;text-transform:uppercase;color:#8b7c60;margin:16px 0 7px}
+.observationbox{background:var(--cream);border:1px solid #e8d9ad;padding:12px 14px;border-radius:5px}
+.observationbox p{font-size:12px;line-height:1.5;margin:0}
+.problemcard{background:#fff0e7;border-left:5px solid var(--orange);padding:12px 14px;margin:12px 0}
+.problemcard p{font-size:12px;line-height:1.5;margin:5px 0 0;color:#3f352e}
+.usercard{display:flex;gap:10px;align-items:center;background:#eff6d9;padding:10px 12px;margin-top:12px;border-radius:5px}
+.usericon{width:34px;height:34px;flex:0 0 34px;border-radius:50%;background:var(--green);display:grid;place-items:center;font-size:18px;border:1px solid #171717}
+.usercard p{margin:0;font-size:11px;line-height:1.4;color:#424a2e}.usercard b{display:block;font:9px 'DM Mono';text-transform:uppercase;letter-spacing:.1em;margin-bottom:3px;color:#303b17}
+.right .sectionlabel:first-of-type{margin-top:2px}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.state{border-radius:5px;padding:11px;min-height:230px;border:1.5px solid #171717;position:relative;overflow:hidden}
+.state.before{background:#fff0e9}.state.after{background:#eff6d9}
+.statehead{font:9px 'DM Mono';letter-spacing:.12em;text-transform:uppercase;color:#62594e;display:flex;align-items:center;gap:5px}
+.statehead:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--tomato)}
+.after .statehead:before{background:#79a91f}
+.state h4{font:600 16px Fraunces;margin:7px 0 4px}.state p{font-size:10px;line-height:1.4;color:#565047;margin:5px 0 0}
+.mock{height:142px;background:#fffdf9;border:1.5px solid #171717;border-radius:8px;margin:9px 0 7px;padding:10px;display:flex;flex-direction:column;justify-content:center;gap:6px;overflow:hidden;position:relative}
+.mock .tiny{font:8px 'DM Mono';color:#777064;letter-spacing:.06em}.mock .big{font:700 22px Fraunces}
+.mock .row{display:flex;justify-content:space-between;font-size:9px;color:#39352f;border-bottom:1px solid #eee6d8;padding:3px 0}
+.mock .pill{display:inline-block;border-radius:3px;padding:5px 7px;background:#ffe0d4;font-size:8px;width:max-content}
+.mock .btn{background:var(--tomato);color:white;border-radius:4px;text-align:center;padding:7px;font-size:8px;font-weight:700}
+.mock .greenbtn{background:var(--green);color:#24310e;border:1px solid #171717;border-radius:4px;text-align:center;padding:7px;font-size:8px;font-weight:700}
+.flowline{display:flex;align-items:center;justify-content:center;gap:6px;margin:7px 0;color:#50483b;font:9px 'DM Mono'}
+.flowline span{background:#fff;border:1px solid #171717;border-radius:3px;padding:5px 7px}.flowline b{color:var(--orange);font-size:15px}
+.benefit{margin:12px 0;background:#171717;color:white;padding:11px 13px;border-radius:4px;display:flex;align-items:center;gap:12px}
+.benefit .spark{font-size:25px;color:var(--sun);line-height:1}.benefit b{display:block;color:var(--sun);font:9px 'DM Mono';letter-spacing:.13em;text-transform:uppercase;margin-bottom:4px}
+.benefit p{font-size:11px;line-height:1.45;margin:0;color:#f6f1e7}
+.solutionbox{background:#fff5d9;padding:11px 13px;border:1px solid #ead9a9;border-radius:4px}
+.solutionbox p{font-size:11px;line-height:1.45;margin:5px 0 0;color:#4d4538}
+.details{margin-top:12px;border-top:1px solid var(--line);padding-top:7px}
+details{border-bottom:1px solid #e8dfca;padding:8px 0}
+summary{cursor:pointer;list-style:none;font:10px 'DM Mono';letter-spacing:.07em;text-transform:uppercase;color:#625a4d}
+summary:after{content:"＋";float:right;color:var(--orange)}details[open] summary:after{content:"−"}
+details p{font-size:10px;line-height:1.5;color:#565047;margin:8px 0 3px}
+.metric{margin-top:10px;font-size:10px;line-height:1.45;color:#565047;background:#f6f2e8;padding:9px 10px;border-radius:4px}
+.metric b{font:9px 'DM Mono';letter-spacing:.1em;text-transform:uppercase;color:#777064}
+.pagefoot{position:absolute;bottom:13px;left:34px;right:34px;display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:8px;color:#a09a8d;font:8px 'DM Mono';letter-spacing:.1em}
+.nav{display:flex;align-items:center;justify-content:space-between;max-width:1220px;margin:17px auto 0}
+.nav button{border:2px solid #171717;background:var(--sun);color:#171717;padding:10px 16px;border-radius:3px;font-size:11px;font-weight:700;box-shadow:0 3px 0 #171717}
+.nav button:disabled{opacity:.3;cursor:not-allowed}.nav span{font:10px 'DM Mono';color:#6c6559}
+.priorityboard{max-width:1220px;margin:34px auto 0;background:#171717;color:white;padding:22px 24px;border:2px solid #171717}
+.priorityboard h2{font:700 27px Fraunces;margin:0 0 6px}.priorityboard>p{font-size:11px;color:#d8d0c2;margin:0 0 16px}
+.prioritycols{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.pcol{padding:12px;background:#2a2926;border-top:5px solid var(--tomato)}
+.pcol:nth-child(2){border-color:var(--sun)}.pcol:nth-child(3){border-color:#d8cba8}.pcol:nth-child(4){border-color:#aaa}
+.pcol h4{font:10px 'DM Mono';text-transform:uppercase;letter-spacing:.1em;margin:0 0 9px}.pitem{font-size:10px;line-height:1.4;padding:8px 0;border-top:1px solid #514d45;color:#f0eadf}
+.method{max-width:1220px;margin:13px auto;color:#71695c;font-size:10px;line-height:1.55}
+@media(max-width:850px){.cover{grid-template-columns:1fr}.coverleft{min-height:350px}.coverart{min-height:280px}.chaptergrid{grid-template-columns:repeat(2,1fr)}.spread{grid-template-columns:1fr}.left{border-right:0;border-bottom:2px dashed #d8cdb7}.page{min-height:unset;padding:24px 22px 55px}.pagefoot{left:22px;right:22px}.prioritycols{grid-template-columns:1fr 1fr}.wrap{padding:10px 14px 30px}}
+@media(max-width:480px){.compare{grid-template-columns:1fr}.coverleft{padding:30px 25px}.chaptergrid{grid-template-columns:1fr 1fr}.priorityline{align-items:flex-start;flex-direction:column}.top span:nth-child(2){display:none}}
+</style></head>
+<body>
+<header class="top"><b>✳ THE PRODUCT FIELD JOURNAL</b><span>CHAPTER 01 / INDEPENDENT PRODUCT TEARDOWN</span><span>2026</span></header>
+<main class="wrap">
+<section class="cover">
+ <div class="coverleft"><div class="kicker">FIELD NOTES · 01 / MOBILITY</div><div><h1>Small frictions.<br><em>Big feelings.</em></h1><p>A ride should feel simple: know what you’ll pay, know your payment went through, and know where to meet. Five moments where the experience can work harder for people.</p></div><div class="coverfoot">PRODUCT TEARDOWN JOURNAL<br>OBSERVE → FRAME → IMPROVE → MEASURE</div></div>
+ <div class="coverart">
+ <svg viewBox="0 0 480 360" role="img" aria-label="Illustration of a ride-hailing journey with a car, route and location pin">
+ <path d="M28 245 C90 95 180 300 270 145 S390 60 455 120" fill="none" stroke="#171717" stroke-width="7" stroke-linecap="round" stroke-dasharray="3 15"/>
+ <circle cx="64" cy="220" r="23" fill="#fffdf7" stroke="#171717" stroke-width="5"/><circle cx="64" cy="220" r="7" fill="#ff6b24"/>
+ <path d="M340 75 C340 35 398 25 418 65 C438 105 379 145 379 145 S340 105 340 75Z" fill="#ff6b24" stroke="#171717" stroke-width="5"/><circle cx="380" cy="76" r="12" fill="#fffdf7"/>
+ <g transform="translate(140 165) rotate(-8)"><rect x="0" y="25" width="190" height="82" rx="22" fill="#171717"/><path d="M35 28 L62 0 H137 L163 28Z" fill="#fffdf7" stroke="#171717" stroke-width="5"/><rect x="67" y="7" width="31" height="18" rx="4" fill="#ffd52f"/><rect x="104" y="7" width="29" height="18" rx="4" fill="#ffd52f"/><circle cx="42" cy="106" r="19" fill="#171717" stroke="#ffd52f" stroke-width="7"/><circle cx="151" cy="106" r="19" fill="#171717" stroke="#ffd52f" stroke-width="7"/><rect x="18" y="52" width="154" height="12" rx="6" fill="#ffd52f"/></g>
+ <g transform="translate(38 35) rotate(-9)"><rect width="108" height="42" rx="5" fill="#fffdf7" stroke="#171717" stroke-width="3"/><text x="54" y="27" text-anchor="middle" font-family="DM Mono,monospace" font-size="14" font-weight="bold" fill="#171717">FAIR FARE</text></g>
+ <g transform="translate(318 255) rotate(7)"><rect width="118" height="48" rx="5" fill="#b8e34b" stroke="#171717" stroke-width="3"/><text x="59" y="29" text-anchor="middle" font-family="DM Mono,monospace" font-size="13" font-weight="bold" fill="#171717">CLEAR PICKUP</text></g>
+ </svg><div class="sticker">5 moments to improve ↗</div></div>
+</section>
+<div class="sectionbar"><h2>Choose an observation</h2><p>Jump straight to the moment you want to explore. Each spread separates the problem, the proposed change and the PM thinking behind it.</p></div>
+<div class="chaptergrid" id="jumps"></div>
+<section class="spread"><article class="page left" id="left"></article><article class="page right" id="right"></article></section>
+<div class="nav"><button id="prev" onclick="move(-1)">← Previous</button><span id="counter"></span><button id="next" onclick="move(1)">Next →</button></div>
+<section class="priorityboard" id="priorityboard"></section>
+<p class="method">Method note: These are product hypotheses based on observed friction, not claims of validated user research or live product behaviour. The interface visuals are illustrative concepts created to explain the proposed experience.</p>
+</main>
+<script>
+const chapter={"product": "Ride-hailing", "subtitle": "Trust, payment clarity & pickup confidence", "intro": "A ride is a chain of promises. The fare should be understandable, payment should be recorded correctly, and the pickup should be findable. This chapter looks at five moments where that chain can break down.", "items": [{"id": "fare", "title": "The fare changes after the ride", "tagline": "A price surprise becomes a trust problem.", "priority": "Very high", "priorityReason": "Direct impact on trust and perceived fairness at the moment money changes hands.", "observation": "The rider sees an estimated or agreed fare while booking, but may later face a request for extra cash or struggle to understand why the final amount differs.", "problem": "The rider cannot easily distinguish the agreed fare from legitimate additions or an unauthorised extra payment. The core issue is not simply price; it is the absence of a clear, shared explanation of what is owed and why.", "user": "A rider completing a trip, particularly someone travelling in an unfamiliar area or uncomfortable challenging a driver in person.", "solution": "Show a clear fare receipt that separates the base fare from permitted additions such as tolls, parking or waiting charges. Explain each adjustment in plain language before payment, and provide a simple way to flag a disputed item.", "before": "The booking shows an estimate. At drop-off, the rider is asked for extra money and cannot tell whether the request is valid.", "after": "The trip summary shows the original estimate, each permitted adjustment and the final amount—with a clear explanation of the difference.", "impact": "The rider can understand the amount before paying. Fewer avoidable arguments and a stronger sense that the platform is transparent.", "metric": "Disputed-fare contacts per 1,000 completed trips; percentage of adjustments understood without support; post-trip trust rating.", "validation": "Audit fare disputes by cause—estimate variance, toll/parking, waiting, driver request or pricing error. Interview both riders and drivers before choosing a policy or interface change.", "tradeoff": "The breakdown must not legitimise invalid cash requests. Fare rules and local regulations must be reflected accurately.", "visual": "fare"}, {"id": "payment", "title": "I paid. Why is a balance still showing?", "tagline": "A payment-state mismatch creates double-payment anxiety.", "priority": "Very high", "priorityReason": "Can make users fear they have been charged twice and undermine confidence in the platform's financial records.", "observation": "A rider believes they have paid for a completed trip, yet the app may still show an outstanding amount or pending balance.", "problem": "The product does not make the payment state sufficiently clear. The rider cannot tell whether payment is pending, received, failed, reversed or still needs action.", "user": "A rider who has just completed a trip and wants confidence that no further payment is due.", "solution": "Show a payment timeline: amount due, payment initiated, received or failed, and final settlement. If pending, explain what is happening and whether the rider needs to act. Do not show a balance as final until reconciliation is complete.", "before": "The trip is marked complete, but the app still shows a balance due. The rider is unsure whether payment went through.", "after": "The trip page shows a clear state such as “Payment received” or “Payment pending — no action needed yet”, with a receipt or next step.", "impact": "The user can distinguish a delayed update from a genuine unpaid trip and is less likely to pay twice or contact support unnecessarily.", "metric": "Payment-related support contacts; duplicate-payment incidents; time to reconcile payment status; unresolved payment disputes.", "validation": "Trace payment events across the gateway, trip and ledger. Check delayed callbacks, failed transactions, cash collection recording and UI state inconsistency.", "tradeoff": "Never promise payment success before the backend confirms it. Accurate state and recovery paths matter more than reassuring copy.", "visual": "payment"}, {"id": "pickup", "title": "The driver is nearby. But where exactly?", "tagline": "A map pin is not always a usable meeting point.", "priority": "High", "priorityReason": "Creates friction for both rider and driver, often leading to calls, delays and cancellations.", "observation": "A pin may place the rider near a large building, mall, gated society or multi-entrance location without explaining which gate or side is the practical meeting point.", "problem": "A coordinate does not always communicate a usable meeting instruction. Rider and driver can interpret the same pin differently.", "user": "Riders and drivers meeting at large campuses, apartment complexes, stations or busy roads.", "solution": "Let riders add a short pickup instruction such as “Gate 2, beside the pharmacy” and optionally attach a pickup-point photo. Surface the note to the driver before arrival and let the rider confirm the suggested meeting point.", "before": "The map shows a pin near the building. Rider and driver call each other to work out the entrance.", "after": "The pickup card includes the pin plus a short landmark note and optional entrance image, visible before the driver arrives.", "impact": "The meeting point becomes understandable, not just geographically approximate. This can reduce coordination effort and help the trip start smoothly.", "metric": "Pickup-related cancellations; time between driver arrival and passenger boarding; pickup-related calls and support contacts.", "validation": "Identify high-friction pickup zones from cancellation and call data. Test notes/photos in a small set of locations and check whether drivers notice them in time.", "tradeoff": "Photos and notes need privacy controls and concise display. Avoid adding mandatory steps to every booking.", "visual": "pickup"}, {"id": "pin", "title": "The address and the pin do not match", "tagline": "The written address and map position tell different stories.", "priority": "Medium", "priorityReason": "Potentially meaningful, but the root cause must be diagnosed before choosing a solution.", "observation": "A rider enters an address, but the pin lands at a nearby road, wrong entrance or approximate location.", "problem": "The product may not help users detect and correct a mismatch before confirming. The root cause could be GPS drift, geocoding, incomplete map coverage or ambiguous address data.", "user": "People entering detailed addresses, especially in dense neighbourhoods and large residential complexes.", "solution": "Show the typed address and pin together in a confirmation step. Make pin adjustment easy, offer a clear “use this exact entrance” action, and capture corrections to improve location data.", "before": "The rider types a correct address but may not notice that the pin is on a different road or entrance.", "after": "The confirmation screen makes the mismatch visible and lets the rider move the pin to the actual entrance before booking.", "impact": "Fewer trips begin with a location misunderstanding, while the platform gains structured signals about inaccurate map results.", "metric": "Pin-adjustment rate; pickup/destination correction rate; location-related cancellations; successful arrival at confirmed point.", "validation": "Separate GPS, geocoding, map coverage and user-entry errors by analysing pin corrections and failed pickups. Do not treat all cases as one problem.", "tradeoff": "Extra confirmation steps can slow booking. Trigger guidance when confidence is low or a meaningful mismatch is detected.", "visual": "pin"}, {"id": "closed", "title": "I reached the destination, but it is closed", "tagline": "The app may help users avoid a wasted journey.", "priority": "Medium", "priorityReason": "Could prevent wasted trips, but depends on reliable and fresh destination-status information.", "observation": "A rider may book a trip to a shop, office or venue that is unexpectedly closed because of a holiday, maintenance or changed hours.", "problem": "The user makes a travel decision without potentially useful destination information. The platform may not know whether a place is truly open or whether the visit is still worthwhile.", "user": "Riders travelling to businesses or public-facing destinations with changing operating hours.", "solution": "Where the platform has a trustworthy, recently updated source, show a lightweight alert such as “This place may be closed now — last updated today at 10 AM”. Let the rider continue if they still want to travel.", "before": "The rider books the trip and discovers the closure only after arriving.", "after": "Before confirming, the rider sees a freshness-labelled status alert and can reconsider or continue.", "impact": "The user gets a chance to avoid an unnecessary journey, while retaining control over the decision.", "metric": "Alert accuracy; trips changed or cancelled after alert; user-reported incorrect closure alerts; destination-related complaints.", "validation": "Check whether reliable business-hours data is available and how often it is stale. Pilot only where data freshness can be measured.", "tradeoff": "A wrong closure warning can be worse than no warning. Show source freshness and never present uncertain status as fact.", "visual": "closed"}]};
+let index=0;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const pcls=p=>p.toLowerCase().replace(' ','-');
+function art(kind,after){
+ const b=(inside)=>`<div class="mock">${inside}</div>`;
+ if(kind==='fare')return after?b(`<div class="tiny">YOUR TRIP · FARE BREAKDOWN</div><div class="row"><span>Ride fare</span><b>₹220</b></div><div class="row"><span>Toll</span><b>₹25</b></div><div class="row"><b>Total paid</b><b>₹245</b></div><div class="greenbtn">✓ Every charge explained</div>`):b(`<div class="tiny">TRIP COMPLETE</div><div class="big">₹220 → ₹245?</div><div class="pill">Extra cash requested</div><div class="tiny">No clear reason shown</div>`);
+ if(kind==='payment')return after?b(`<div class="tiny">PAYMENT STATUS</div><div class="row"><span>Payment started</span><b>✓</b></div><div class="row"><span>Received by platform</span><b>✓</b></div><div class="greenbtn">✓ PAID · View receipt</div>`):b(`<div class="tiny">TRIP COMPLETED</div><div class="big">Balance due</div><div class="pill">But I already paid?</div><div class="tiny">What should I do now?</div>`);
+ if(kind==='pickup')return after?b(`<div class="tiny">MEET YOUR DRIVER HERE</div><div class="big">Gate 2</div><div class="pill">Beside the pharmacy</div><div class="greenbtn">✓ Driver can see this note</div>`):b(`<div class="tiny">DRIVER ARRIVED</div><div class="big">Near building</div><div class="pill">Which gate?</div><div class="tiny">Call · explain · wait · repeat`);
+ if(kind==='pin')return after?b(`<div class="tiny">CHECK YOUR PICKUP POINT</div><div class="row"><span>Typed address</span><b>✓</b></div><div class="big">Pin moved</div><div class="greenbtn">✓ Exact entrance confirmed</div>`):b(`<div class="tiny">LOCATION SELECTED</div><div class="big">Address ≠ pin</div><div class="pill">Wrong road / entrance?</div><div class="tiny">Mismatch easy to miss</div>`);
+ return after?b(`<div class="tiny">BEFORE YOU BOOK</div><div class="big">May be closed</div><div class="pill">Hours updated today · 10 AM</div><div class="greenbtn">Continue anyway</div>`):b(`<div class="tiny">TRIP BOOKED</div><div class="big">On the way…</div><div class="pill">Closure found on arrival</div><div class="tiny">No warning before travel</div>`);
+}
+function render(){
+ const x=chapter.items[index];
+ $('jumps').innerHTML=chapter.items.map((v,i)=>`<button class="jump ${i===index?'active':''}" onclick="select(${i})"><span class="num">0${i+1} / MOMENT</span><strong>${esc(v.title)}</strong><span class="priority p-${pcls(v.priority)}">${esc(v.priority)}</span></button>`).join('');
+ $('left').innerHTML=`<div class="pagehead"><b>01 / RIDE-HAILING</b><span>THE OBSERVATION</span></div>
+ <div class="numtag">MOMENT 0${index+1} · WHAT I NOTICED</div><h3>${esc(x.title)}</h3><p class="tagline">${esc(x.tagline)}</p>
+ <div class="priorityline"><span class="priority p-${pcls(x.priority)}">${esc(x.priority)} priority</span><span class="reason">${esc(x.priorityReason)}</span></div>
+ <div class="observationbox"><div class="sectionlabel" style="margin:0 0 6px">THE MOMENT</div><p>${esc(x.observation)}</p></div>
+ <div class="problemcard"><div class="sectionlabel" style="margin:0;color:#a54a21">WHAT'S REALLY BROKEN?</div><p>${esc(x.problem)}</p></div>
+ <div class="usercard"><div class="usericon">◎</div><p><b>WHO FEELS IT?</b>${esc(x.user)}</p></div>
+ <div class="pagefoot"><span>NOTICE THE FRICTION</span><span>RIDE-HAILING · 0${index+1}</span></div>`;
+ $('right').innerHTML=`<div class="pagehead"><b>THE PRODUCT OPPORTUNITY</b><span>BEFORE → AFTER</span></div>
+ <div class="sectionlabel">ONE GLANCE: WHAT CHANGES?</div><div class="compare">
+ <div class="state before"><div class="statehead">BEFORE · FRICTION</div>${art(x.visual,false)}<h4>The confusing moment</h4><p>${esc(x.before)}</p></div>
+ <div class="state after"><div class="statehead">AFTER · PROPOSED</div>${art(x.visual,true)}<h4>The clearer moment</h4><p>${esc(x.after)}</p></div></div>
+ <div class="flowline"><span>Confusion</span><b>→</b><span>Clarity</span><b>→</b><span>Confidence</span></div>
+ <div class="benefit"><div class="spark">✳</div><div><b>WHY IT MATTERS TO THE USER</b><p>${esc(x.impact)}</p></div></div>
+ <div class="solutionbox"><div class="sectionlabel" style="margin:0">THE PRODUCT CHANGE</div><p>${esc(x.solution)}</p></div>
+ <div class="details">
+ <details><summary>PM lens · How I would validate it</summary><p>${esc(x.validation)}</p></details>
+ <details><summary>PM lens · Trade-off to consider</summary><p>${esc(x.tradeoff)}</p></details>
+ <div class="metric"><b>HOW SUCCESS IS MEASURED</b><br>${esc(x.metric)}</div></div>
+ <div class="pagefoot"><span>DEFINE · DESIGN · VALIDATE · MEASURE</span><span>FIELD NOTES / 01</span></div>`;
+ $('counter').textContent=`OBSERVATION ${index+1} OF ${chapter.items.length}`;
+ $('prev').disabled=index===0;$('next').disabled=index===chapter.items.length-1;
+ $('priorityboard').innerHTML=`<h2>The priority map</h2><p>Ranked by potential user impact and urgency. This is a starting hypothesis to validate with evidence.</p><div class="prioritycols">${['Very high','High','Medium','Low'].map(level=>`<div class="pcol"><h4>${level} priority</h4>${chapter.items.filter(v=>v.priority===level).map(v=>`<div class="pitem">${esc(v.title)}</div>`).join('')||'<div class="pitem">No observations in this tier</div>'}</div>`).join('')}</div>`;
+}
+function select(i){index=i;render();document.querySelector('.spread').scrollIntoView({behavior:'smooth',block:'start'})}
+function move(d){select(Math.max(0,Math.min(chapter.items.length-1,index+d)))}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)});
+render();
+</script></body></html>
