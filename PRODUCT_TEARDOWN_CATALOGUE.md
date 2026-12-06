@@ -6,10 +6,10 @@
 
 | Chapter | Product | Theme | Moments | Prototype |
 |---|---|---|---:|---|
-| 01 | Ride-hailing | Trust, payment clarity & pickup confidence | 5 | [`01-ride-hailing.html`](../prototypes/01-ride-hailing.html) |
-| 02 | Quick Commerce | Product discovery, quantity clarity & everyday affordability | 3 | [`02-quick-commerce.html`](../prototypes/02-quick-commerce.html) |
-| 03 | Instagram | Intentional discovery, learning & social behaviour | 2 | [`03-instagram.html`](../prototypes/03-instagram.html) |
-| 04 | WhatsApp | Privacy, communication reliability & user safety | 4 | [`04-whatsapp.html`](../prototypes/04-whatsapp.html) |
+| 01 | Ride-hailing | Trust, payment clarity & pickup confidence | 5 | [Open prototype](https://gigglinggarima.github.io/Product-teardown-portfolio/01-ride-hailing.html) |
+| 02 | Quick Commerce | Product discovery, quantity clarity & everyday affordability | 3 | [Open prototype](https://gigglinggarima.github.io/Product-teardown-portfolio/02-quick-commerce.html) |
+| 03 | Instagram | Intentional discovery, learning & social behaviour | 2 | [Open prototype](https://gigglinggarima.github.io/Product-teardown-portfolio/03-instagram.html) |
+| 04 | WhatsApp | Privacy, communication reliability & user safety | 4 | [Open prototype](https://gigglinggarima.github.io/Product-teardown-portfolio/04-whatsapp.html) |
 
 **Total: 4 products and 14 product opportunities / observations.**
 
